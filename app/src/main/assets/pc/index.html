@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arrival Desk Live</title><link rel="stylesheet" href="/pc.css"><link rel="stylesheet" href="/live.css"></head>
+<body>
+<header><div><h1>Arrival Desk Live</h1><span>Capture 0.5 · PC Workspace 0.2</span></div><div id="connection" role="status">Not paired</div></header>
+<section class="notice">Lab only · unencrypted local connection. Use specimen documents on an authorized isolated network. Never scan guest IDs here.</section>
+<form id="pair"><label for="code">Phone pairing code</label><input id="code" type="password" autocomplete="off" maxlength="12" minlength="12" required placeholder="12 characters"><button type="submit">Connect</button><span id="pairResult" role="status"></span></form>
+<main id="workspace" hidden>
+  <div class="view-col">
+    <section class="panel"><div class="heading"><h2>Phone camera</h2><span id="dimensions"></span></div>
+      <div id="camera" class="camera"><div id="waiting">Waiting for camera frames…</div><img id="live" hidden alt="Live frame from the phone"><div id="guide" hidden></div><div id="crosshair" hidden></div><div id="reticle" hidden></div></div>
+      <div class="orientation-controls"><label class="check"><input type="checkbox" id="mirror"> Mirror</label><label class="check"><input type="checkbox" id="flip"> Flip vertically</label><label>Rotate <select id="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label><label class="check"><input type="checkbox" id="cross" checked> Crosshair</label><button id="resetView" class="secondary">Reset view</button></div><p class="muted">PC view only. OCR remains unmirrored. Click a visible point to focus when supported.</p>
+    </section>
+    <section class="panel"><div class="heading"><h2>MRZ recognition region</h2><span id="cropSize"></span></div><div class="crop"><div id="cropWaiting">Available during MRZ recognition</div><img id="crop" hidden alt="Region cropped for MRZ recognition"></div><p class="muted">Region before each reader’s own preprocessing.</p></section>
+  </div>
+  <aside>
+    <section class="panel"><div class="heading"><h2>Scan</h2><button id="disconnect" class="secondary">Disconnect</button></div>
+      <div class="two"><label>Document mode<select id="mode" data-control><option>Auto</option><option>TD3</option><option>TD2</option><option>TD1</option><option>Barcode</option><option>Portrait</option></select></label><label>MRZ reader<select id="engine" data-control><option>Adaptive</option><option>Grid</option><option>Grid flat</option><option>OCR-B</option><option>ML Kit</option></select></label></div>
+      <div class="two"><button id="scan" data-control>Start scan</button><button id="next" data-control class="secondary">Next document</button></div>
+      <div class="status" id="status">Waiting for scanner</div><p id="details" class="muted"></p>
+    </section>
+    <section class="panel" id="draftPanel"><h2>Current document</h2>
+      <p id="draftState" role="status">Waiting for capture</p>
+      <label>Recognized MRZ</label><pre id="draftMrz">—</pre>
+      <label>Registered QR / barcodes</label><pre id="draftCodes">—</pre>
+      <p id="draftPortrait">Portrait not captured</p>
+      <div class="two"><button id="portraitMode" class="secondary">Capture portrait</button><button id="retakePortrait" class="secondary">Retake portrait</button></div>
+      <button id="sendProfile">Send complete profile</button>
+      <p class="muted">Review alignment and document association. Send once all intended fields are captured; wait for ACK before Next.</p>
+    </section>
+    <section class="panel"><h2>Camera controls</h2><label>Camera lens<select id="cameraLens"><option value="rear">Rear camera</option><option value="front">Front camera</option></select></label><div id="focusState" class="status"></div>
+      <div class="three"><button id="refocus" data-control>Refocus</button><button id="lock" data-control class="secondary">Lock focus</button><button id="auto" data-control class="secondary">Auto</button></div>
+      <label class="range-label">Zoom <output id="zoomValue">—</output><input id="zoom" data-control type="range" step=".01"></label>
+      <label class="range-label">Exposure <output id="evValue">—</output><input id="ev" data-control type="range" step="1"></label>
+      <label class="range-label">Manual focus <output id="manualValue">—</output><input id="manual" data-control type="range" min="0" max="1" step=".01"></label><div class="range-end"><span>Far</span><span>Near</span></div>
+      <label class="check"><input id="torch" data-control type="checkbox"> Flashlight</label><label class="check"><input id="assist" data-control type="checkbox"> Auto-refocus assist (experimental)</label>
+      <p id="commandResult" role="status" class="muted"></p>
+    </section>
+    <section class="panel"><h2>Image quality</h2><div class="metrics"><div><span>Sharpness</span><strong id="sharpness">—</strong></div><div><span>Brightness</span><strong id="brightness">—</strong></div><div><span>Contrast</span><strong id="contrast">—</strong></div></div><p class="muted">Relative readings, not a guarantee of recognition. Compare on the same document and camera.</p></section>
+  </aside>
+</main>
+<section class="panel queue-panel" id="reviewQueue"><div class="heading"><h2>PC profile queue <span id="queueCount">0</span></h2><span id="deliveryStatus" role="status">Pair to receive profiles</span></div>
+  <p class="muted">Synthetic records only · memory in this tab · export reviewed records before closing</p>
+  <div class="queue-layout"><div id="queueList"><p>No profiles received.</p></div><div id="reviewDetail" hidden>
+    <div class="heading"><h2 id="reviewTitle">Review</h2><span id="reviewStatus"></span></div>
+    <div id="reviewValidation"></div><div id="reviewChecks"></div>
+    <div id="portraitArea" hidden><img id="reviewPortrait" alt="Captured synthetic portrait"><p id="portraitMeta"></p></div>
+    <div id="reviewFields"></div>
+    <h3>Hotel suggestions</h3><div id="hotelRules"></div>
+    <label class="check"><input id="reviewEmbassy" type="checkbox"> Confirm US Embassy tax exemption (manual)</label>
+    <label>Review note<textarea id="reviewNote" rows="3" placeholder="Explain corrections or exceptions"></textarea></label>
+    <div class="queue-actions"><button id="markReviewed">Mark reviewed</button><button id="copyReviewed" class="secondary">Copy reviewed fields</button><button id="exportReviewed" class="secondary">Export reviewed JSON</button><button id="removeProfile" class="secondary">Remove</button></div>
+    <p id="reviewMessage" role="status"></p>
+    <details><summary>Original capture JSON</summary><pre id="reviewRaw"></pre></details>
+  </div></div>
+</section>
+<dialog id="manualCopy"><h2>Copy manually</h2><textarea id="manualCopyText" rows="8"></textarea><button id="closeCopy">Close</button></dialog>
+<script src="/orientation.js" defer></script><script src="/profile.js" defer></script><script src="/mrz.js" defer></script><script src="/rules.js" defer></script><script src="/decoder.js" defer></script><script src="/queue.js" defer></script><script src="/delivery.js" defer></script><script src="/pc.js" defer></script><script src="/live.js" defer></script></body></html>
