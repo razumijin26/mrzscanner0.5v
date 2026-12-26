@@ -49,7 +49,7 @@ class EngineTest {
         repeat(2010){metrics.record("Auto","Grid",it.toLong(),true)}
         val csv=metrics.csv()
         assertEquals(2001,csv.trimEnd().lines().size)
-        assertTrue(csv.contains("0.4.0,Auto,Grid,2009,true,found"))
+        assertTrue(csv.contains("0.5.0,Auto,Grid,2009,true,found"))
         metrics.clear();assertEquals(1,metrics.csv().trimEnd().lines().size)
     }
 }
