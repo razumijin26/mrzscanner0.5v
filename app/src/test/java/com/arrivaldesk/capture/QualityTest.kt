@@ -17,7 +17,7 @@ class QualityTest {
     }
     @Test fun boundedQualityExport(){
         val m=QualityMetrics();repeat(2010){m.record("TD3",960,540,FrameQuality(54.0,120.0,60),"Locked",1f,0)}
-        val csv=m.csv();assertEquals(2001,csv.trimEnd().lines().size);assertTrue(csv.contains("0.4.0,TD3,960,540,54.00,120.00,60,Locked,1.00,0"))
+        val csv=m.csv();assertEquals(2001,csv.trimEnd().lines().size);assertTrue(csv.contains("0.5.0,TD3,960,540,54.00,120.00,60,Locked,1.00,0"))
     }
     @Test fun mrzRejectionDistinguishesMissingAndInvalid(){
         val sample="P<UTOEXAMPLE<<ALEX".padEnd(44,'<')+"\n"+"X000000012UTO9001158<3512311<<<<<<<<<<<<<<04"
